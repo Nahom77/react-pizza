@@ -1,4 +1,34 @@
+import { createBrowserRouter, RouterProvider } from "react-router";
+import Home from "./ui/Home";
+import Menu from "./features/menu/components/Menu";
+import Cart from "./features/cart/components/Cart";
+import CreateOrder from "./features/order/components/CreateOrder";
+import Order from "./features/order/components/Order";
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Home />,
+  },
+  {
+    path: "/menu",
+    element: <Menu />,
+  },
+  {
+    path: "/cart",
+    element: <Cart />,
+  },
+  {
+    path: "/order/new",
+    element: <CreateOrder />,
+  },
+  {
+    path: "/order/:orderId",
+    element: <Order />,
+  },
+]);
+
 function App() {
-  return <div>App</div>;
+  return <RouterProvider router={router} />;
 }
 export default App;
