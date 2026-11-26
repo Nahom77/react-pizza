@@ -1,4 +1,4 @@
-export type Pizza = {
+export type MenuType = {
   id: string;
   name: string;
   unitPrice: number;

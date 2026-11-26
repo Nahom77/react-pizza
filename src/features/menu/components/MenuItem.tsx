@@ -1,8 +1,8 @@
 import { formatCurrency } from "../../../utils/helpers";
-import type { Pizza } from "../types/type";
+import type { Menu } from "../types/type";
 
 interface Props {
-  pizza: Pizza;
+  pizza: Menu;
 }
 
 function MenuItem({ pizza }: Props) {

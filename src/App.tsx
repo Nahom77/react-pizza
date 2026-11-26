@@ -5,6 +5,7 @@ import Cart from "./features/cart/components/Cart";
 import CreateOrder from "./features/order/components/CreateOrder";
 import Order from "./features/order/components/Order";
 import AppLayout from "./ui/AppLayout";
+import { loader as menuLoader } from "./features/menu/services/loader";
 
 const router = createBrowserRouter([
   {
@@ -17,6 +18,7 @@ const router = createBrowserRouter([
       {
         path: "/menu",
         element: <Menu />,
+        loader: menuLoader,
       },
       {
         path: "/cart",
