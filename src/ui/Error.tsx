@@ -1,15 +1,24 @@
-import { useNavigate } from 'react-router-dom';
+import { isRouteErrorResponse, useNavigate, useRouteError } from "react-router";
 
-function NotFound() {
+function ErrorCmp() {
   const navigate = useNavigate();
+  const error = useRouteError();
+
+  let errorMessage = "An unexpected error occurred.";
+
+  if (isRouteErrorResponse(error)) {
+    errorMessage = error.statusText || error.data;
+  } else if (error instanceof Error) {
+    errorMessage = error.message;
+  }
 
   return (
     <div>
       <h1>Something went wrong 😢</h1>
-      <p>%MESSAGE%</p>
+      <p>{errorMessage}</p>
       <button onClick={() => navigate(-1)}>&larr; Go back</button>
     </div>
   );
 }
 
-export default NotFound;
+export default ErrorCmp;
