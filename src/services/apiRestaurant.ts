@@ -1,4 +1,5 @@
 import type { MenuType } from "../features/menu/types/type";
+import type { OrderType } from "../features/order/types/type";
 
 const API_URL = "https://react-fast-pizza-api.jonas.io/api";
 
@@ -12,7 +13,7 @@ export async function getMenu(): Promise<MenuType[]> {
   return data;
 }
 
-export async function getOrder(id: string) {
+export async function getOrder(id: string | undefined): Promise<OrderType> {
   const res = await fetch(`${API_URL}/order/${id}`);
   if (!res.ok) throw Error(`Couldn't find order #${id}`);
 

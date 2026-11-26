@@ -1,10 +1,11 @@
 import type { CartItem } from "../../cart/types/type";
 
-export type Order = {
+export type OrderType = {
   id: string;
   customer: string;
   phone: string;
   address: string;
+  status: string;
   priority: boolean;
   estimatedDelivery: string;
   cart: CartItem[];

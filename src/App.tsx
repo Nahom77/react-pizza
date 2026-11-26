@@ -7,6 +7,7 @@ import Order from "./features/order/components/Order";
 import AppLayout from "./ui/AppLayout";
 import ErrorCmp from "./ui/Error";
 import { loader as menuLoader } from "./features/menu/services/loader";
+import { loader as orderLoader } from "./features/order/services/loader";
 
 const router = createBrowserRouter([
   {
@@ -34,6 +35,8 @@ const router = createBrowserRouter([
       {
         path: "/order/:orderId",
         element: <Order />,
+        loader: orderLoader,
+        errorElement: <ErrorCmp />,
       },
     ],
   },
