@@ -21,7 +21,7 @@ export async function getOrder(id: string | undefined): Promise<OrderType> {
   return data;
 }
 
-export async function createOrder(newOrder) {
+export async function createOrder(newOrder: OrderType) {
   try {
     const res = await fetch(`${API_URL}/order`, {
       method: "POST",
@@ -39,7 +39,7 @@ export async function createOrder(newOrder) {
   }
 }
 
-export async function updateOrder(id: string, updateObj) {
+export async function updateOrder(id: string, updateObj: OrderType) {
   try {
     const res = await fetch(`${API_URL}/order/${id}`, {
       method: "PATCH",
