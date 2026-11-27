@@ -13,3 +13,5 @@ export type OrderType = {
   orderPrice: number;
   priorityPrice: number;
 };
+
+export type ErrorsType = Record<string, string>;
