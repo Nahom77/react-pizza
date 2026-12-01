@@ -1,7 +1,7 @@
-import { isRouteErrorResponse, useNavigate, useRouteError } from "react-router";
+import { isRouteErrorResponse, useRouteError } from "react-router";
+import LinkButton from "./LinkButton";
 
 function ErrorCmp() {
-  const navigate = useNavigate();
   const error = useRouteError();
 
   let errorMessage = "An unexpected error occurred.";
@@ -16,7 +16,8 @@ function ErrorCmp() {
     <div>
       <h1>Something went wrong 😢</h1>
       <p>{errorMessage}</p>
-      <button onClick={() => navigate(-1)}>&larr; Go back</button>
+
+      <LinkButton to="-1">&larr; Go back</LinkButton>
     </div>
   );
 }

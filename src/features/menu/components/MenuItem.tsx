@@ -1,21 +1,36 @@
+import Button from "../../../ui/Button";
 import { formatCurrency } from "../../../utils/helpers";
-import type { Menu } from "../types/type";
+import type { MenuType } from "../types/type";
 
 interface Props {
-  pizza: Menu;
+  pizza: MenuType;
 }
 
 function MenuItem({ pizza }: Props) {
   const { id, name, unitPrice, ingredients, soldOut, imageUrl } = pizza;
 
   return (
-    <li>
-      <img src={imageUrl} alt={name} />
-      <div>
-        <p>{name}</p>
-        <p>{ingredients.join(", ")}</p>
-        <div>
-          {!soldOut ? <p>{formatCurrency(unitPrice)}</p> : <p>Sold out</p>}
+    <li className="flex gap-4 py-2">
+      <img
+        src={imageUrl}
+        alt={name}
+        className={`h-24 ${soldOut ? "opacity-70 grayscale" : ""}`}
+      />
+      <div className="flex flex-col pt-0.5 grow">
+        <p className="font-medium">{name}</p>
+        <p className="text-stone-500 text-sm italic capitalize">
+          {ingredients.join(", ")}
+        </p>
+        <div className="flex justify-between items-center mt-auto">
+          {!soldOut ? (
+            <p className="text-sm">{formatCurrency(unitPrice)}</p>
+          ) : (
+            <p className="font-medium text-stone-500 text-sm uppercase">
+              Sold out
+            </p>
+          )}
+
+          <Button type="small">Add to cart</Button>
         </div>
       </div>
     </li>

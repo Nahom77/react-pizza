@@ -1,4 +1,4 @@
-import type { CartItem } from "../../cart/types/type";
+import type { CartItemType } from "../../cart/types/type";
 
 export type OrderType = {
   id: string;
@@ -8,7 +8,7 @@ export type OrderType = {
   status: string;
   priority: boolean;
   estimatedDelivery: string;
-  cart: CartItem[];
+  cart: CartItemType[];
   position: string;
   orderPrice: number;
   priorityPrice: number;

@@ -1,4 +1,4 @@
-export type CartItem = {
+export type CartItemType = {
   pizzaId: number;
   name: string;
   quantity: number;
