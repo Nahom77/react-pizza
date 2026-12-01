@@ -1,6 +1,6 @@
-import Button from "../../../ui/Button";
 import { formatCurrency } from "../../../utils/helpers";
 import type { CartItemType } from "../types/type";
+import DeleteItem from "./DeleteItem";
 
 interface Props {
   item: CartItemType;
@@ -16,7 +16,7 @@ function CartItem({ item }: Props) {
       </p>
       <div className="flex justify-between items-center sm:gap-6">
         <p className="font-bold text-sm">{formatCurrency(totalPrice)}</p>
-        <Button type="small">Delete</Button>
+        <DeleteItem pizzaId={pizzaId} />
       </div>
     </li>
   );

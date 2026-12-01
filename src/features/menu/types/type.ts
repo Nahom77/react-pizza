@@ -1,5 +1,5 @@
 export type MenuType = {
-  id: string;
+  id: number;
   name: string;
   unitPrice: number;
   ingredients: string[];

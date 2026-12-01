@@ -1,17 +1,22 @@
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import Button from "../../../ui/Button";
 import { formatCurrency } from "../../../utils/helpers";
 import type { MenuType } from "../types/type";
-import { addItem } from "../../cart/store/cartSlice";
+import { addItem, getCurrentQuantityById } from "../../cart/store/cartSlice";
 import type { CartItemType } from "../../cart/types/type";
+import DeleteItem from "../../cart/components/DeleteItem";
 
 interface Props {
   pizza: MenuType;
 }
 
 function MenuItem({ pizza }: Props) {
-  const dispatch = useDispatch();
   const { id, name, unitPrice, ingredients, soldOut, imageUrl } = pizza;
+
+  const dispatch = useDispatch();
+  const currentQuantity = useSelector(getCurrentQuantityById(id));
+
+  const isInCart = currentQuantity > 0;
 
   function handleAddToCart() {
     const newItem: CartItemType = {
@@ -46,7 +51,9 @@ function MenuItem({ pizza }: Props) {
             </p>
           )}
 
-          {!soldOut && (
+          {isInCart && <DeleteItem pizzaId={Number(id)} />}
+
+          {!soldOut && !isInCart && (
             <Button type="small" onClick={handleAddToCart}>
               Add to cart
             </Button>
