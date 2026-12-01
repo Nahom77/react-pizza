@@ -1,4 +1,11 @@
+import { useSelector } from "react-redux";
+import type { RootState } from "../../../store";
+
 function Username() {
-  return <div className="hidden md:block font-semibold text-sm">Nahom</div>;
+  const username = useSelector((state: RootState) => state.user.username);
+
+  return (
+    <div className="hidden md:block font-semibold text-sm">{username}</div>
+  );
 }
 export default Username;
