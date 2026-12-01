@@ -1,0 +1,57 @@
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { CartItemType, CartState } from "../types/type";
+
+const initialState: CartState = {
+  //   cart: [],
+  cart: [
+    {
+      pizzaId: 12,
+      name: "Mediterranean",
+      quantity: 2,
+      unitPrice: 16,
+      totalPrice: 32,
+    },
+  ],
+};
+
+const cartSlice = createSlice({
+  name: "cart",
+  initialState,
+  reducers: {
+    addItem(state: CartState, action: PayloadAction<CartItemType>) {
+      state.cart.push(action.payload);
+    },
+    deleteItem(state: CartState, action: PayloadAction<number>) {
+      state.cart = state.cart.filter((item) => item.pizzaId !== action.payload);
+    },
+    increaseItemQuantity(state: CartState, action: PayloadAction<number>) {
+      const item = state.cart.find((item) => item.pizzaId === action.payload);
+
+      if (!item) return state;
+
+      item.quantity++;
+      item.totalPrice = item?.quantity * item?.unitPrice;
+    },
+    decreaseItemQuantity(state: CartState, action) {
+      const item = state.cart.find((item) => item.pizzaId === action.payload);
+
+      if (!item) return state;
+
+      item.quantity--;
+      item.totalPrice = item.quantity * item.unitPrice;
+    },
+    clearCart(state) {
+      state.cart = [];
+    },
+  },
+});
+
+export const {
+  addItem,
+  deleteItem,
+  increaseItemQuantity,
+  decreaseItemQuantity,
+  clearCart,
+} = cartSlice.actions;
+
+export default cartSlice.reducer;
