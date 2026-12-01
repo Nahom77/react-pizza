@@ -8,9 +8,10 @@ interface Props {
   disabled?: boolean;
   to?: string;
   type: ButtonVariant;
+  onClick?: () => void;
 }
 
-function Button({ children, disabled, to, type }: Props) {
+function Button({ children, disabled, to, type, onClick }: Props) {
   const base =
     "inline-block bg-yellow-400 text-sm hover:bg-yellow-300 focus:bg-yellow-300 font-semibold text-stone-800 uppercase tracking-wide rounded-full focus:outline-none focus:ring focus:ring-yellow-300 focus:ring-offset-2 transition-colors duration-300 disabled:cursor-not-allowed";
 
@@ -26,6 +27,13 @@ function Button({ children, disabled, to, type }: Props) {
       <Link to={to} className={styles[type]}>
         {children}
       </Link>
+    );
+
+  if (onClick)
+    return (
+      <button disabled={disabled} onClick={onClick} className={styles[type]}>
+        {children}
+      </button>
     );
 
   return (
