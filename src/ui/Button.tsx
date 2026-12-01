@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 
-type ButtonVariant = "primary" | "secondary" | "small";
+type ButtonVariant = "primary" | "secondary" | "round" | "small";
 
 interface Props {
   children: ReactNode;
@@ -20,6 +20,7 @@ function Button({ children, disabled, to, type, onClick }: Props) {
     secondary:
       "inline-block text-sm px-4 py-2.5 md:px-6 md:py-3.5 border border-stone-200 hover:bg-stone-300 focus:bg-stone-300 font-semibold text-stone-400 hover:text-stone-800 focus:text-stone-800 uppercase tracking-wide rounded-full focus:outline-none focus:ring focus:ring-stone-200 focus:ring-offset-2 transition-colors duration-300 disabled:cursor-not-allowed",
     small: base + " py-2 md:py-2.5 px-4 md:px-5 text-xs",
+    round: base + " py-1 md:py-2 px-2.5 md:px-3.5 text-sm ",
   };
 
   if (to)

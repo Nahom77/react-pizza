@@ -1,6 +1,9 @@
+import { useSelector } from "react-redux";
 import { formatCurrency } from "../../../utils/helpers";
 import type { CartItemType } from "../types/type";
 import DeleteItem from "./DeleteItem";
+import UpdateItemQuantity from "./UpdateItemQuantity";
+import { getCurrentQuantityById } from "../store/cartSlice";
 
 interface Props {
   item: CartItemType;
@@ -9,6 +12,8 @@ interface Props {
 function CartItem({ item }: Props) {
   const { pizzaId, name, quantity, totalPrice } = item;
 
+  const currentQuantity = useSelector(getCurrentQuantityById(pizzaId));
+
   return (
     <li className="sm:flex sm:justify-between sm:items-center py-3">
       <p className="mb-1 sm:mb-0">
@@ -16,6 +21,11 @@ function CartItem({ item }: Props) {
       </p>
       <div className="flex justify-between items-center sm:gap-6">
         <p className="font-bold text-sm">{formatCurrency(totalPrice)}</p>
+
+        <UpdateItemQuantity
+          pizzaId={pizzaId}
+          currentQuantity={currentQuantity}
+        />
         <DeleteItem pizzaId={pizzaId} />
       </div>
     </li>

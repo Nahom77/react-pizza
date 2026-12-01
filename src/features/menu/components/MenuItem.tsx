@@ -5,6 +5,7 @@ import type { MenuType } from "../types/type";
 import { addItem, getCurrentQuantityById } from "../../cart/store/cartSlice";
 import type { CartItemType } from "../../cart/types/type";
 import DeleteItem from "../../cart/components/DeleteItem";
+import UpdateItemQuantity from "../../cart/components/UpdateItemQuantity";
 
 interface Props {
   pizza: MenuType;
@@ -51,7 +52,15 @@ function MenuItem({ pizza }: Props) {
             </p>
           )}
 
-          {isInCart && <DeleteItem pizzaId={Number(id)} />}
+          {isInCart && (
+            <div className="flex items-center gap-3 sm:gap-8">
+              <UpdateItemQuantity
+                pizzaId={id}
+                currentQuantity={currentQuantity}
+              />
+              <DeleteItem pizzaId={id} />
+            </div>
+          )}
 
           {!soldOut && !isInCart && (
             <Button type="small" onClick={handleAddToCart}>
