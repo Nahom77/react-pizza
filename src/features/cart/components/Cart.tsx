@@ -1,6 +1,8 @@
 import LinkButton from "../../../ui/LinkButton";
 import Button from "../../../ui/Button";
 import CartItem from "./CartItem";
+import { useSelector } from "react-redux";
+import type { RootState } from "../../../store";
 
 const fakeCart = [
   {
@@ -27,13 +29,14 @@ const fakeCart = [
 ];
 
 function Cart() {
+  const username = useSelector((state: RootState) => state.user.username);
   const cart = fakeCart;
 
   return (
     <div className="px-4 py-3">
       <LinkButton to="/menu">&larr; Back to menu</LinkButton>
 
-      <h2 className="mt-7 font-semibold text-xl">Your cart, %NAME%</h2>
+      <h2 className="mt-7 font-semibold text-xl">Your cart, {username}</h2>
 
       <ul className="mt-3 border-stone-200 border-b divide-y divide-stone-200">
         {cart.map((item) => (

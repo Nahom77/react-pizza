@@ -1,6 +1,8 @@
 // import { useState } from "react";
 import { Form, useActionData, useNavigation } from "react-router";
 import Button from "../../../ui/Button";
+import { useSelector } from "react-redux";
+import type { RootState } from "../../../store";
 
 const fakeCart = [
   {
@@ -27,6 +29,8 @@ const fakeCart = [
 ];
 
 function CreateOrder() {
+  const username = useSelector((state: RootState) => state.user.username);
+
   const navigation = useNavigation();
   const isSubmitting = navigation.state === "submitting";
 
@@ -42,7 +46,13 @@ function CreateOrder() {
       <Form method="POST">
         <div className="flex sm:flex-row flex-col sm:items-center gap-2 mb-5">
           <label className="sm:basis-40">First Name</label>
-          <input type="text" name="customer" required className="input grow" />
+          <input
+            type="text"
+            name="customer"
+            defaultValue={username}
+            required
+            className="input grow"
+          />
         </div>
 
         <div className="flex sm:flex-row flex-col sm:items-center gap-2 mb-5">

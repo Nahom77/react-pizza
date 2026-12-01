@@ -1,11 +1,23 @@
 import { useState } from "react";
 import Button from "../../../ui/Button";
+import { useDispatch } from "react-redux";
+import { updateName } from "../store/userSlice";
+import { useNavigate } from "react-router";
 
 function CreateUser() {
   const [username, setUsername] = useState("");
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+
+    if (!username) return;
+
+    dispatch(updateName(username));
+    setUsername("");
+
+    navigate("/menu");
   }
 
   return (
