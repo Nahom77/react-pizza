@@ -1,75 +1,78 @@
-# React + TypeScript + Vite
+# Fast React Pizza
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single-page pizza ordering app built with React, TypeScript, Redux Toolkit, and React Router. Browse the menu, manage a cart, place an order, and look up an order by its ID.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Browse pizzas and their ingredients, prices, and availability.
+- Add pizzas to the cart, change quantities, and remove items.
+- Submit an order with customer, phone, and address details.
+- Mark an order as priority; priority adds 20% of the pizza total.
+- Use browser geolocation to suggest an address during checkout.
+- Look up an existing order and view its status and estimated delivery.
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 and TypeScript
+- Vite
+- React Router for routing, loaders, and actions
+- Redux Toolkit and React Redux for cart and user state
+- Tailwind CSS 4
 
-## Expanding the ESLint configuration
+The app uses the [Fast React Pizza API](https://react-fast-pizza-api.jonas.io/api) for menu and order data. Address lookup uses the [BigDataCloud reverse geocoding API](https://www.bigdatacloud.com/).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Requirements
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Node.js and npm
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Install and run
 
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Open the local URL printed by Vite in your terminal.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Available scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev      # Start the development server
+npm run build    # Type-check and create a production build
+npm run preview  # Preview the production build locally
+npm run lint     # Run ESLint
 ```
+
+## App routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Home page |
+| `/menu` | Pizza menu |
+| `/cart` | Current cart |
+| `/order/new` | Checkout and order submission |
+| `/order/:orderId` | Order status and details |
+
+## Project structure
+
+```text
+src/
+├── features/
+│   ├── cart/       # Cart components, Redux state, and types
+│   ├── menu/       # Menu components, data loader, and types
+│   ├── order/      # Checkout, order details, API actions, and types
+│   └── user/       # User components and Redux state
+├── services/       # Pizza API and reverse geocoding requests
+├── ui/             # Shared layout and UI components
+├── App.tsx         # Route configuration
+├── main.tsx        # React and Redux application entry point
+└── store.ts        # Redux store and inferred state/dispatch types
+```
+
+## Notes
+
+- Address suggestions use the browser's Geolocation API. The browser may ask for location permission; you can also enter or edit the address manually.
+- Menu and order actions require access to the external pizza API.
+- The project is a frontend application and does not include its own backend or database.
