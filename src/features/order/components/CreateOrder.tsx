@@ -1,12 +1,13 @@
 // import { useState } from "react";
 import { Form, useActionData, useNavigation } from "react-router";
 import Button from "../../../ui/Button";
-import { useSelector } from "react-redux";
-import type { RootState } from "../../../store";
+import { useDispatch, useSelector } from "react-redux";
+import { type AppDispatch, type RootState } from "../../../store";
 import { getCart, getTotalCartPrice } from "../../cart/store/cartSlice";
 import EmptyCart from "../../cart/components/EmptyCart";
 import { formatCurrency } from "../../../utils/helpers";
 import { useState } from "react";
+import { fetchAddress } from "../../user/store/userSlice";
 
 function CreateOrder() {
   const [withPriority, setWithPriority] = useState(false);
@@ -16,6 +17,8 @@ function CreateOrder() {
   const totalCartPrice = useSelector(getTotalCartPrice);
   const priorityPrice = withPriority ? totalCartPrice * 0.2 : 0;
   const totalPrice = totalCartPrice + priorityPrice;
+
+  const dispatch = useDispatch<AppDispatch>();
 
   const navigation = useNavigation();
   const isSubmitting = navigation.state === "submitting";
@@ -27,6 +30,8 @@ function CreateOrder() {
   return (
     <div className="px-4 py-6">
       <h2 className="mb-8 font-semibold text-xl">Ready to order? Let's go!</h2>
+
+      <button onClick={() => dispatch(fetchAddress())}>Fetch Address</button>
 
       {/* <Form method="POST" action="/order/new"> */}
       <Form method="POST">
