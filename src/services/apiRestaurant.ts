@@ -39,7 +39,10 @@ export async function createOrder(newOrder: OrderType) {
   }
 }
 
-export async function updateOrder(id: string, updateObj: OrderType) {
+export async function updateOrder(
+  id: string,
+  updateObj: Partial<Pick<OrderType, "priority">>,
+) {
   try {
     const res = await fetch(`${API_URL}/order/${id}`, {
       method: "PATCH",

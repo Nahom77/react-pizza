@@ -1,5 +1,5 @@
 import { redirect, type ActionFunctionArgs } from "react-router";
-import { createOrder } from "../../../services/apiRestaurant";
+import { createOrder, updateOrder } from "../../../services/apiRestaurant";
 import type { ErrorsType, OrderType } from "../types/type";
 import { isValidPhone } from "../../../utils/helpers";
 import store from "../../../store";
@@ -26,4 +26,14 @@ export async function action({ request }: ActionFunctionArgs) {
   store.dispatch(clearCart());
 
   return redirect(`/order/${newOrder.id}`);
+}
+
+export async function updateOrderAction({ params }: ActionFunctionArgs) {
+  const orderId = params.orderId;
+  if (!orderId) throw new Error("Order Id is required");
+
+  const data = { priority: true };
+  await updateOrder(orderId, data);
+
+  return null;
 }

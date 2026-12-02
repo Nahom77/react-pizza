@@ -10,6 +10,7 @@ import { type OrderType } from "../types/type";
 import OrderItem from "./OrderItem";
 import { useEffect } from "react";
 import type { MenuType } from "../../menu/types/type";
+import UpdateOrder from "./UpdateOrder";
 
 function Order() {
   const order = useLoaderData<OrderType>();
@@ -87,6 +88,8 @@ function Order() {
           To pay on delivery: {formatCurrency(orderPrice + priorityPrice)}
         </p>
       </div>
+
+      {!priority && <UpdateOrder />}
     </div>
   );
 }
