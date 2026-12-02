@@ -1,6 +1,6 @@
 // Test ID: IIDSAT
 
-import { useLoaderData } from "react-router";
+import { useFetcher, useLoaderData } from "react-router";
 import {
   calcMinutesLeft,
   formatCurrency,
@@ -8,9 +8,18 @@ import {
 } from "../../../utils/helpers";
 import { type OrderType } from "../types/type";
 import OrderItem from "./OrderItem";
+import { useEffect } from "react";
+import type { MenuType } from "../../menu/types/type";
 
 function Order() {
   const order = useLoaderData<OrderType>();
+
+  const fetcher = useFetcher<MenuType[]>();
+
+  useEffect(() => {
+    if (!fetcher.data && fetcher.state === "idle") fetcher.load("/menu");
+  }, [fetcher]);
+
   // Everyone can search for all orders, so for privacy reasons we're gonna gonna exclude names or address, these are only for the restaurant staff
   const {
     id,
@@ -53,7 +62,15 @@ function Order() {
 
       <ul className="px-4 border-stone-200 border-y divide-y divide-stone-200 border-collapse">
         {cart.map((item) => (
-          <OrderItem item={item} key={item.pizzaId} />
+          <OrderItem
+            item={item}
+            key={item.pizzaId}
+            isLoadingIngredients={fetcher.state === "loading"}
+            ingredients={
+              fetcher.data?.find((menuItem) => menuItem.id === item.pizzaId)
+                ?.ingredients ?? []
+            }
+          />
         ))}
       </ul>
 

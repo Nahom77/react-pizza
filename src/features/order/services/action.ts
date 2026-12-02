@@ -4,7 +4,6 @@ import type { ErrorsType, OrderType } from "../types/type";
 import { isValidPhone } from "../../../utils/helpers";
 import store from "../../../store";
 import { clearCart } from "../../cart/store/cartSlice";
-// import type { OrderType } from "../types/type";
 
 export async function action({ request }: ActionFunctionArgs) {
   const formData = await request.formData();
