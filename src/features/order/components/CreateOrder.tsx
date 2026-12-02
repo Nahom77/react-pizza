@@ -12,7 +12,14 @@ import { fetchAddress } from "../../user/store/userSlice";
 function CreateOrder() {
   const [withPriority, setWithPriority] = useState(false);
 
-  const username = useSelector((state: RootState) => state.user.username);
+  const {
+    username,
+    status: addressStatus,
+    position,
+    address,
+    error: addressError,
+  } = useSelector((state: RootState) => state.user);
+  const isLoadingAddress = addressStatus === "loading";
   const cart = useSelector(getCart);
   const totalCartPrice = useSelector(getTotalCartPrice);
   const priorityPrice = withPriority ? totalCartPrice * 0.2 : 0;
@@ -30,8 +37,6 @@ function CreateOrder() {
   return (
     <div className="px-4 py-6">
       <h2 className="mb-8 font-semibold text-xl">Ready to order? Let's go!</h2>
-
-      <button onClick={() => dispatch(fetchAddress())}>Fetch Address</button>
 
       {/* <Form method="POST" action="/order/new"> */}
       <Form method="POST">
@@ -60,16 +65,37 @@ function CreateOrder() {
           </div>
         </div>
 
-        <div className="flex sm:flex-row flex-col sm:items-center gap-2 mb-5">
+        <div className="relative flex sm:flex-row flex-col sm:items-center gap-2 mb-5">
           <label className="sm:basis-40">Address</label>
           <div className="grow">
             <input
               type="text"
               name="address"
+              disabled={isLoadingAddress}
+              defaultValue={address}
               required
               className="w-full input"
             />
+            {addressStatus === "error" && (
+              <p className="bg-red-100 mt-2 p-2 text-red-700 text-xs rounded-md">
+                {addressError}
+              </p>
+            )}
           </div>
+          {!position?.latitude && !position?.longitude && (
+            <span className="top-9 sm:top-1.75 right-0.75 sm:right-1.75 z-50 absolute">
+              <Button
+                type="small"
+                disabled={isLoadingAddress}
+                onClick={(e) => {
+                  e.preventDefault();
+                  dispatch(fetchAddress());
+                }}
+              >
+                Get Position
+              </Button>
+            </span>
+          )}
         </div>
 
         <div className="flex items-center gap-5 mb-12">
@@ -89,7 +115,16 @@ function CreateOrder() {
 
         <div>
           <input type="hidden" name="cart" value={JSON.stringify(cart)} />
-          <Button disabled={isSubmitting} type="primary">
+          <input
+            type="hidden"
+            name="position"
+            value={
+              position?.longitude && position.latitude
+                ? `${position?.latitude},${position?.longitude}`
+                : ""
+            }
+          />
+          <Button disabled={isSubmitting || isLoadingAddress} type="primary">
             {`${isSubmitting ? "Placing order..." : `Order now from ${formatCurrency(totalPrice)}`}`}
           </Button>
         </div>

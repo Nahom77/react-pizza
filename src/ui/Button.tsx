@@ -1,3 +1,4 @@
+import type React from "react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 
@@ -8,7 +9,7 @@ interface Props {
   disabled?: boolean;
   to?: string;
   type: ButtonVariant;
-  onClick?: () => void;
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
 }
 
 function Button({ children, disabled, to, type, onClick }: Props) {
